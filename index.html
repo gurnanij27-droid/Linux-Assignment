@@ -15,6 +15,9 @@ body {
     font-family: Arial, sans-serif;
     background: #edf5f0;
     color: #24352c;
+    min-height: 100vh;
+    /* display: flex; */
+    flex-direction: column;
 }
 
 /* Header */
@@ -196,36 +199,73 @@ footer {
     color: white;
     text-align: center;
     padding: 18px;
-    margin-top: 25px;
+    margin-top: auto;
     font-size: 13px;
+    width: 100%;
 }
 
-/* Responsive */
+/* Tablet and Mobile View */
+@media screen and (max-width: 768px) {
 
-@media(max-width: 750px) {
     .main-container {
         flex-direction: column;
-        padding: 18px;
+        padding: 15px;
+        align-items: stretch;
     }
 
     .sidebar {
         width: 100%;
         position: static;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .program-buttons {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 10px;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 5px;
     }
 
     .sidebar label {
-        display: inline-block;
-        margin: 4px;
+        flex-shrink: 0;
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .content {
+        width: 100%;
     }
 
     .assignment {
-        padding: 18px;
+        padding: 15px;
+    }
+
+    pre {
+        font-size: 12px;
+        overflow-x: auto;
+        overflow-wrap: anywhere;
     }
 
     header h1 {
-        font-size: 24px;
+        font-size: 26px;
+    }
+
+    header p {
+        font-size: 14px;
     }
 }
+
 </style>
 </head>
 
@@ -253,6 +293,7 @@ footer {
 
     <aside class="sidebar">
         <h2>Program List</h2>
+        <div class="program-buttons">
         <label for="p3">Assignment-3</label>
         <label for="p4">Assignment-4</label>
         <label for="p5">Assignment-5</label>
@@ -265,6 +306,7 @@ footer {
         <label for="p12">Assignment-12</label>
         <label for="p13">Assignment-13</label>
         <label for="p14">Assignment-14</label>
+    </div>
     </aside>
 
     <main class="content">
