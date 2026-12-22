@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Assignments | Janvi Gurnani</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #edf5f0;
+    color: #24352c;
+}
+
+/* Header */
+
+header {
+    background: #123d2b;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 14px;
+    color: #d4e8dc;
+}
+
+/* Main Layout */
+
+.main-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 30px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background: #123d2b;
+    padding: 22px 15px;
+    border-radius: 12px;
+    color: white;
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar label {
+    display: block;
+    padding: 12px;
+    margin-bottom: 9px;
+    background: #20583e;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.sidebar label:hover {
+    background: #d7a84b;
+    color: #123d2b;
+}
+
+/* Hide Radio Buttons */
+
+input[type="radio"] {
+    display: none;
+}
+
+/* Content */
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.assignment {
+    display: none;
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.assignment h2 {
+    color: #164b32;
+    font-size: 23px;
+    margin-bottom: 14px;
+}
+
+.question {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    color: #49574e;
+}
+
+/* Code and Output */
+
+.section-title {
+    color: #164b32;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+pre {
+    background: #17251e;
+    color: #e4f2e8;
+    padding: 20px;
+    border-radius: 9px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.output {
+    background: #f1f7f2;
+    border: 1px solid #c9ddce;
+    border-left: 5px solid #287447;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.output pre {
+    background: transparent;
+    color: #24352c;
+    padding: 0;
+    margin: 0;
+    font-family: Consolas, monospace;
+}
+
+/* Assignment Selection */
+
+#p3:checked ~ .main-container .box3,
+#p4:checked ~ .main-container .box4,
+#p5:checked ~ .main-container .box5,
+#p6:checked ~ .main-container .box6,
+#p7:checked ~ .main-container .box7,
+#p8:checked ~ .main-container .box8,
+#p9:checked ~ .main-container .box9,
+#p10:checked ~ .main-container .box10,
+#p11:checked ~ .main-container .box11,
+#p12:checked ~ .main-container .box12,
+#p13:checked ~ .main-container .box13,
+#p14:checked ~ .main-container .box14 {
+    display: block;
+}
+
+/* Active Menu */
+
+#p3:checked ~ .main-container label[for="p3"],
+#p4:checked ~ .main-container label[for="p4"],
+#p5:checked ~ .main-container label[for="p5"],
+#p6:checked ~ .main-container label[for="p6"],
+#p7:checked ~ .main-container label[for="p7"],
+#p8:checked ~ .main-container label[for="p8"],
+#p9:checked ~ .main-container label[for="p9"],
+#p10:checked ~ .main-container label[for="p10"],
+#p11:checked ~ .main-container label[for="p11"],
+#p12:checked ~ .main-container label[for="p12"],
+#p13:checked ~ .main-container label[for="p13"],
+#p14:checked ~ .main-container label[for="p14"] {
+    background: #d7a84b;
+    color: #123d2b;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    background: #123d2b;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media(max-width: 750px) {
+    .main-container {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .sidebar {
+        width: 100%;
+        position: static;
+    }
+
+    .sidebar label {
+        display: inline-block;
+        margin: 4px;
+    }
+
+    .assignment {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Linux Assignments</h1>
+    <p>By - Janvi Gurnani - BCA 1 Semester - Dezyne École College</p>
+</header>
+
+<input type="radio" name="program" id="p3" checked>
+<input type="radio" name="program" id="p4">
+<input type="radio" name="program" id="p5">
+<input type="radio" name="program" id="p6">
+<input type="radio" name="program" id="p7">
+<input type="radio" name="program" id="p8">
+<input type="radio" name="program" id="p9">
+<input type="radio" name="program" id="p10">
+<input type="radio" name="program" id="p11">
+<input type="radio" name="program" id="p12">
+<input type="radio" name="program" id="p13">
+<input type="radio" name="program" id="p14">
+
+<div class="main-container">
+
+    <aside class="sidebar">
+        <h2>Program List</h2>
+        <label for="p3">Assignment-3</label>
+        <label for="p4">Assignment-4</label>
+        <label for="p5">Assignment-5</label>
+        <label for="p6">Assignment-6</label>
+        <label for="p7">Assignment-7</label>
+        <label for="p8">Assignment-8</label>
+        <label for="p9">Assignment-9</label>
+        <label for="p10">Assignment-10</label>
+        <label for="p11">Assignment-11</label>
+        <label for="p12">Assignment-12</label>
+        <label for="p13">Assignment-13</label>
+        <label for="p14">Assignment-14</label>
+    </aside>
+
+    <main class="content">
+
+        <!-- Assignment 3 -->
+        <section class="assignment box3">
+            <h2>Assignment 3</h2>
+            <p class="question">Q.3 Write a shell script to input a three digit number and print sum of its digits.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Enter a three Digit Number"
+read number
+sum=0
+while [ $number -gt 0 ]
+do
+    digit=$((number%10))
+    sum=$((sum+digit))
+    number=$((number/10))
+done
+echo "Sum of Three Digit Number is $sum"</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assi3.sh
+Enter a three Digit Number
+123
+Sum of Three Digit Number is 6</pre>
+            </div>
+        </section>
+
+        <!-- Assignment 4 -->
+        <section class="assignment box4">
+            <h2>Assignment 4</h2>
+            <p class="question">Q.4 Write a shell script to input marks of a student in 3 subjects and display the percentage.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Marks of Subject One"
+read m1
+echo "Marks of Subject Two"
+read m2
+echo "Marks of Subject Three"
+read m3
+total=$((m1+m2+m3))
+percentage=$((total*100/300))
+echo "Total Marks are $total"
+echo "Percentage is $percentage %"</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assi4.sh
+Marks of Subject One
+90
+Marks of Subject Two
+90
+Marks of Subject Three
+80
+Total Marks are 260
+Percentage is 86 %</pre>
+            </div>
+        </section>
+
+        <!-- Assignment 5 -->
+        <section class="assignment box5">
+            <h2>Assignment 5</h2>
+            <p class="question">Q.5 Write a shell script to input two numbers and print the largest of them.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Enter First Number"
+read a
+echo "Enter Second Number"
+read b
+if [ $a -gt $b ]
+then
+    echo "$a is the largest Number"
+else
+    echo "$b is the largest Number"
+fi</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assignment5.sh
+Enter First Number
+23
+Enter Second Number
+34
+34 is the largest Number</pre>
+            </div>
+        </section>
+
+        <!-- Assignment 6 -->
+        <section class="assignment box6">
+            <h2>Assignment 6</h2>
+            <p class="question">Q.6 Write a shell script to accept the age of three students and find the difference between the age of eldest and youngest student.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Enter Age of First Student"
+read a
+echo "Enter Age of Second Student"
+read b
+echo "Enter Age of Third Student"
+read c
+
+if [ $a -gt $b ] && [ $a -gt $c ]
+then
+    eldest=$a
+elif [ $b -gt $a ] && [ $b -gt $c ]
+then
+    eldest=$b
+else
+    eldest=$c
+fi
+
+if [ $a -lt $b ] && [ $a -lt $c ]
+then
+    youngest=$a
+elif [ $b -lt $a ] && [ $b -lt $c ]
+then
+    youngest=$b
+else
+    youngest=$c
+fi
+
+difference=$((eldest-youngest))
+echo "Youngest Age is $youngest"
+echo "Eldest Age is $eldest"
+echo "Difference is $difference"</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assi6.sh
+Enter Age of First Student
+43
+Enter Age of Second Student
+65
+Enter Age of Third Student
+5
+Youngest Age is 5
+Eldest Age is 65
+Difference is 60</pre>
+            </div>
+        </section>
+
+        <!-- Assignment 7 -->
+        <section class="assignment box7">
+            <h2>Assignment 7</h2>
+            <p class="question">Q.7 Write a shell script to accept an operator and two numbers from the user and display the result accordingly.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Enter First Number"
+read a
+echo "Enter Second Number"
+read b
+echo "Enter Operator(+,-,/,*)"
+read op
+
+case $op in
++)
+    result=$((a+b))
+    ;;
+-)
+    result=$((a-b))
+    ;;
+/)
+    result=$((a/b))
+    ;;
+\*)
+    result=$((a*b))
+    ;;
+*)
+    echo "Invalid Operator"
+    ;;
+esac
+
+echo "Result for ($op) is $result"</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assi7.sh
+Enter First Number
+12
+Enter Second Number
+34
+Enter Operator(+,-,/,*)
++
+Result for (+) is 46</pre>
+            </div>
+        </section>
+
+        <!-- Assignment 8 -->
+        <section class="assignment box8">
+            <h2>Assignment 8</h2>
+            <p class="question">Q.8 Write a shell script to input a number and print its factorial.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Enter a number"
+read num
+i=1
+fact=1
+while [ $i -le $num ]
+do
+    fact=$((fact*i))
+    i=$((i+1))
+done
+echo "Factorial of $num is $fact"</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assi8.sh
+Enter a number
+54
+Factorial of 54 is -7927461244078915584</pre>
+            </div>
+        </section>
+
+        <!-- Assignment 9 -->
+        <section class="assignment box9">
+            <h2>Assignment 9</h2>
+            <p class="question">Q.9 Write a shell script to input a number and print its reverse.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Enter a Number"
+read num
+rev=0
+while [ $num -gt 0 ]
+do
+    digit=$((num%10))
+    rev=$((rev*10+digit))
+    num=$((num/10))
+done
+echo "Reverse of $temp in $rev"</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assi9.sh
+Enter a Number
+12
+Reverse of  in 21</pre>
+            </div>
+        </section>
+
+        <!-- Assignment 10 -->
+        <section class="assignment box10">
+            <h2>Assignment 10</h2>
+            <p class="question">Q.10 Write a shell script to input 10 numbers in an array and sort them in ascending order.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Enter 10 Numbers"
+for((i=0;i&lt;10;i++))
+do
+    read arr[$i]
+done
+
+for((i=0;i&lt;10;i++))
+do
+    for((j=0;j&lt;9-i;j++))
+    do
+        if [ ${arr[$j]} -gt ${arr[$((j+1))]} ]
+        then
+            temp=${arr[$j]}
+            arr[$j]=${arr[$((j+1))]}
+            arr[$((j+1))]=$temp
+        fi
+    done
+done
+
+echo "Numbers in Ascending order are"
+for value in "${arr[@]}"
+do
+    echo -n "$value"
+done</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assi10.sh
+Enter 10 Numbers
+21
+23
+1
+4
+6
+7
+67
+87
+9
+2
+Numbers in Ascending order are
+12467921236787</pre>
+            </div>
+        </section>
+
+        <!-- Assignment 11 -->
+        <section class="assignment box11">
+            <h2>Assignment 11</h2>
+            <p class="question">Q.11 Write a shell script to input 10 numbers in an array and find the count of prime numbers.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Enter 10 Numbers"
+for((i=0;i&lt;10;i++))
+do
+    read arr[$i]
+done
+
+count=0
+for((i=0;i&lt;10;i++))
+do
+    num=${arr[$i]}
+    flag=0
+
+    if [ $num -gt 1 ]
+    then
+        for((j=2;j&lt;num;j++))
+        do
+            if [ $((num % j)) -eq 0 ]
+            then
+                flag=1
+                break
+            fi
+        done
+
+        if [ $flag -eq 0 ]
+        then
+            count=$((count + 1))
+        fi
+    fi
+done
+
+echo "Total Prime Number: $count"</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assi11.sh
+Enter 10 Numbers
+34
+7
+23
+98
+56
+34
+9
+6
+0
+45
+Total Prime Number: 2</pre>
+            </div>
+        </section>
+
+        <!-- Assignment 12 -->
+        <section class="assignment box12">
+            <h2>Assignment 12</h2>
+            <p class="question">Q.12 Write a shell script to concatenate two strings.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Enter First String"
+read s1
+echo "Enter Second String"
+read s2
+echo "Concatenated String is: $s1 $s2"</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assi12.sh
+Enter First String
+janvi
+Enter Second String
+reshu
+Concatenated String is: janvi reshu</pre>
+            </div>
+        </section>
+
+        <!-- Assignment 13 -->
+        <section class="assignment box13">
+            <h2>Assignment 13</h2>
+            <p class="question">Q.13 Write a shell script to convert a string into upper case and lower case.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Enter the String"
+read str
+upper=${str^^}
+lower=${str,,}
+echo "UpperCase: $upper"
+echo "LowerCase: $lower"</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assi13.sh
+Enter the String
+reshu
+UpperCase: RESHU
+LowerCase: reshu</pre>
+            </div>
+        </section>
+
+        <!-- Assignment 14 -->
+        <section class="assignment box14">
+            <h2>Assignment 14</h2>
+            <p class="question">Q.14 Write a shell script to print whether a number is Armstrong or not.</p>
+
+            <h3 class="section-title">Shell Script</h3>
+            <pre>echo "Enter the Number"
+read num
+temp=$num
+digits=${#num}
+sum=0
+
+while [ $temp -gt 0 ]
+do
+    digit=$((temp % 10))
+    sum=$((sum + digit ** digits))
+    temp=$((temp/10))
+done
+
+if [ $sum -eq $num ]
+then
+    echo "$num is Armstrong Number"
+else
+    echo "$num is not Armstrong Number"
+fi</pre>
+
+            <h3 class="section-title">Output</h3>
+            <div class="output">
+                <pre>$ ./assi14.sh
+Enter the Number
+23
+23 is not Armstrong Number</pre>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<footer>
+    © 2026 Janvi Gurnani. All rights reserved.
+</footer>
+
+</body>
+</html>
