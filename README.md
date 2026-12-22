@@ -3,6 +3,7 @@
 Welcome to my **Linux Assignments** project!
 
 This project contains Linux shell scripting assignments completed as part of my BCA First Semester coursework.
+https://linuxassignment.netlify.app
 
 ## 👩‍💻 About Me
 
